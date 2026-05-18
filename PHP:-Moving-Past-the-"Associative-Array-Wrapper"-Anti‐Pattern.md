@@ -82,11 +82,17 @@ readonly class Product
         private array $fruits,
     ) {}
 
+    /**
+     * @return array<int>
+     */
     public function getNumbers(): array
     {
         return $this->numbers;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getFruits(): array
     {
         return $this->fruits;
