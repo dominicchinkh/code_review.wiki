@@ -31,7 +31,7 @@ if ($user->isAdmin())
     Log::info("Admin access granted to user: " . $user->id); // This executes for EVERY user!
 ```
 
-Because PHP relies on semicolon terminators rather than indentation to define blocks, the logging statement runs globally. This exact structural pattern was the root cause of [Apple's infamous "Goto Fail" SSL security vulnerability](https://www.codecentric.de/en/knowledge-hub/blog/curly-braces), where an un-braced dangling statement bypassed critical authentication logic entirely.
+Because PHP relies on semicolon terminators rather than indentation to define blocks, the logging statement runs globally. This exact structural pattern was the root cause of [Apple's infamous "Goto Fail" SSL security vulnerability](https://www.imperialviolet.org/2014/02/22/applebug.html), where an un-braced dangling statement bypassed critical authentication logic entirely.
 
 ### Poor Visual Framing
 As engineers, we spend far more time reading code than writing it. Braces provide clear, standardized visual anchors. They allow our brains to immediately frame the boundaries of a logical branch when skimming through a file.
