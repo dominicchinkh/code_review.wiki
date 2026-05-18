@@ -40,7 +40,7 @@ $result = transformData($items);
 
 By encapsulating the collection logic, you treat your dataset as a single, immutable unit of data that flows into a function and emerges on the other side completely transformed.
 
-Here are the three best ways to implement this cleaner approach in modern PHP.
+Here are the two best ways to implement this cleaner approach in modern PHP.
 
 ### The Pure Array Approach: `array_reduce`
 
@@ -61,7 +61,7 @@ $totalPrice = array_reduce($cartItems, function($carry, $item) {
 }, 0);
 ```
 
-With `array_reduce`, the variable $totalPrice is assigned exactly once. There is no intermediate, mutable state hanging around your script.
+With `array_reduce`, the variable `$totalPrice` is assigned exactly once. There is no intermediate, mutable state hanging around your script.
 
 ### Writing Bulk Transformers (The Encapsulated Way)
 
