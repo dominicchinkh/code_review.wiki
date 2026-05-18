@@ -42,8 +42,8 @@ Be specific about what the handling or processing actually entails.
 
 ```PHP
 //  Preferred: Precision narrows down the function's scope
-function publishPost($post) { ... }
-function validateAndSavePayload($data) { ... }
+function saveUser($post) { ... }
+function validateUser($data) { ... }
 ```
 
 ## The "And" Trap (Multi-Responsibility Names)
@@ -67,6 +67,28 @@ function validateUser(User $user): bool { ... }
 function saveUser(User $user): void { ... }
 function sendWelcomeEmail(User $user): void { ... }
 ```
+
+To tie those atomic steps together cleanly, the higher-level orchestrator should read like a high-level summary of the business process. It shouldn't worry about how to save a user or how to send an email - it just delegates to the single-purpose functions.
+
+```PHP
+function registerNewUser(User $user): void
+{
+    // 1. Delegate Validation
+    if (!validateUser($user)) {
+        throw new InvalidArgumentException("User registration failed validation rules.");
+    }
+
+    // 2. Delegate Command (wrap in a database transaction for safety)
+    DB::transaction(function () use ($user) {
+        saveUser($user);
+    });
+
+    // 3. Delegate Side Effect
+    sendWelcomeEmail($user);
+}
+```
+
+Anyone can look at `registerNewUser` and understand the exact 3-step registration pipeline in less than 5 seconds without getting bogged down by raw SQL or email HTML logic. If your validation rules change tomorrow, you only touch `validateUser()`. The orchestrator remains completely untouched.
 
 ## Misleading Intent (Side-Effect Hiding)
 
@@ -101,7 +123,7 @@ When a method belongs to a specific class, the class name already provides conte
 ```PHP
 class OrderRepository 
 {
-    // ❌ Avoid: "Order" is repeated redundantly
+    // Avoid: "Order" is repeated redundantly
     public function fetchOrderById($id) { ... }
 }
 ```
