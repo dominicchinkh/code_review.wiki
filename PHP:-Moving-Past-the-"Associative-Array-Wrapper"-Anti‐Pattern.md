@@ -1,6 +1,6 @@
 In PHP development, it is common to need a function that returns multiple distinct pieces of data. Historically, developers solved this by wrapping everything inside a single associative array containing nested arrays.
 
-While this approach requires minimal setup, it introduces type ambiguity, breaks IDE autocompletion, and violates the Single Responsibility Principle. This document outlines why we avoid nested array returns and how to implement clean alternatives.
+While this approach requires minimal setup, it introduces type ambiguity, violates the Single Responsibility Principle, and breaks IDE autocompletion. This document outlines why we avoid nested array returns and how to implement clean alternatives.
 
 ## The Anti-Pattern
 
@@ -24,7 +24,7 @@ function getNumberAndFruit(): array
 
 ### Zero Type Safety & Structure Contracts
 
-An array return type of `array` tells the consumer absolutely nothing about its contents. Is it a list of strings? Are the keys lowercase? If a teammate modifies the key `numbers` to `numerical_values` inside the function, the rest of the application will silently break at runtime.
+An array return type of `array` tells the consumer absolutely nothing about its contents. Is it a list of strings? Does it contain the key `key`? Are the keys lowercase? If a teammate modifies the key `numbers` to `numerical_values` inside the function, the rest of the application will silently break at runtime.
 
 ### Violation of Single Responsibility (SRP)
 
@@ -38,7 +38,7 @@ When a function returns an untyped array wrapper, downstream consumers must manu
 
 Instead of returning an untyped associative matrix, use one of the two architectural patterns below.
 
-### Function Decomposition (Single Responsibility)
+### Approach A: Function Decomposition (Single Responsibility)
 
 If the two datasets do not depend on each other and are consumed independently, split them into dedicated, highly focused functions.
 
@@ -93,6 +93,9 @@ readonly class Product
     }
 }
 
+/**
+ * @return Product
+ */
 function getNumberAndFruit(): Product
 {
    $numbers = [1, 2, 3];
