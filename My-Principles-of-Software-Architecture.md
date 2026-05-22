@@ -60,6 +60,34 @@ These principles naturally conflict at scale:
 
 * DRY vs. Architecture: Applying DRY at the architectural level is sometimes difficult. Where architectural patterns force unavoidable duplication, CI/CD and automation must step in to eliminate manual work and human error.
 
+## Designing for Security and Durability
+
+### Minimal Attack Footprint
+Minimize the public-facing surface area of the system. If an API, port, or service does not absolutely require external exposure, it must be locked down within our private network boundaries.
+
+### Hardened Defense
+The system must actively defend against common attack vectors (such as injection attacks, broken authentication, and unauthorized data exposure) at every architectural layer, never assuming an internal request is safe.
+
+### Durability
+Systems will inevitably encounter failures. My goal is to ensure that a failure in one component does not trigger a catastrophic, system-wide collapse.
+
+#### Eliminating Single Points of Failure (SPOF)
+Every critical path must be designed with redundancy. If a primary server, database, or network route drops, a secondary path must be available to absorb the load.
+
+#### Graceful Degradation & Self-Healing
+The architecture must answer: How does the system recover? I prioritize automated failover mechanisms, circuit breakers to isolate failing dependencies, and retries with exponential backoff to handle transient blips.
+
+#### Visibility & Observability
+We cannot fix what we cannot see. When a failure occurs, the system must provide immediate, high-fidelity data:
+
+* Where exactly did the failure happen?
+
+* What was the root cause?
+
+* How are downstream systems impacted?
+
+Comprehensive logging, health checks, and alerting pipelines are mandatory to ensure total visibility.
+
 ## Cultivating Team Ownership & Preventing Architectural Drift
 An architecture is only as good as the team implementing it. If the engineering team does not understand the why behind the design, architectural drift - the slow degradation of structural boundaries—is inevitable.
 
